@@ -1,0 +1,346 @@
+/* variables */
+ :root{
+    --primary: #f8bc04;
+    --secondary: #0a0b5b;
+    --accent: #9893d8;
+ }
+ body{
+    background-color: var(--secondary);
+    color: var(--primary);
+    font-family: "roboto slab";
+    overflow-x: hidden;
+    font-size: 16px;
+}
+ /*fonts*/
+ @font-face {
+    font-family: "Bruno Ace SC";
+    src: url(fonts/BrunoAceSC-Regular.ttf);
+ }
+ @font-face {
+    font-family: "roboto slab";
+    src: url(fonts/RobotoSlab-VariableFont_wght.ttf);
+ }
+ h1,h2,h3,h4{
+    color: #dddbff;
+    font-family: "Bruno Ace SC";
+ }
+ p,a,li{
+    color: var(--accent);
+ }
+ h1,h3{
+    font-size: 1.2em;
+ }
+ h2{
+    font-size: 1.4em;
+ }
+ h4{
+    font: 1.1em;
+ }
+ .leading{
+    font: 1.1em;
+ }
+/* reset*/
+body,p,ul,a,li{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+li{
+    list-style-type: none;
+}
+
+/*base styles*/
+
+.button{
+    background: none;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 18px;
+    transition: background 0.2s ease-in;
+    box-shadow: 2px 3px 2px #00011d;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.button:hover,
+.button:active{
+    background: var(--primary);
+    color: var(--secondary);
+}
+input,textarea{
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--primary);
+    padding: 10px 16px ;
+    border-radius: 18px;
+    border: 2px solid var(--accent);
+    outline: none;}
+/* mobile styles*/
+.grid{
+ display: grid;
+ grid-template-columns: repeat(8,1fr);
+ gap: 10px;
+}
+.site-nav{
+    margin: 0 20px;
+}
+.site-nav ul{
+    display: none;
+}
+.site-nav h1{
+    grid-column: 1/4;
+    grid-row: 1;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary);
+}
+#welcome{
+   padding: 0 20px 20px 20px; 
+}
+.welcomeText{
+    grid-column: 1/6;
+}
+.welcomeImg{
+    grid-column: 6/9;
+}
+.welcomeImg img{
+    width: 190%;
+}
+.welcomeText a{
+  margin: 20px 0;
+}
+#portfolio{
+    background-image: url(assets/square_bg.png);
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 30px 20px;
+}
+#portfolio h3{
+    margin-bottom: 0;
+}
+.projects a{
+    grid-column: 1/9;
+    margin: 20px 0;
+    display: flex;
+}
+.projects a *{
+    margin: 0 20px;
+    max-width: 40%;
+    align-self: center;
+}
+#skills{
+  padding:  30px 20px;
+  background-color: #07083e;
+}
+#skills h3{
+    text-align: center;
+}
+#skills ul{
+    margin: 40px 0;
+}
+#skills li{
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    grid-column: span 4;
+    text-align: center;
+}
+#skills img{
+    height: 80px;
+    margin: 10px auto;
+}
+#contact{
+    padding: 30px 20px;
+    background-color: #080936;
+}
+#contact h3, #contact p{
+    text-align: center;
+    padding: 10px 0;
+    margin-bottom: 0;
+}
+#contact form{
+  width: 80%;
+  max-width: 400px;
+  margin: 20px auto;
+  text-align: center;
+}
+#contact input, #contact textarea{
+    width: 100%;
+    margin: 10px auto;
+}
+#contact button{
+    margin-top: 10px;
+}
+footer{
+  padding: 30px 20px;
+  background-color: #14153d;
+  background-image: url(assets/footer_image.png);
+  background-repeat: no-repeat;
+  background-size: 30%;
+  background-position:right center;
+}
+footer .copyright{
+    grid-column: 1/6;
+}
+footer .social{
+    grid-column: 1/6;
+    display: flex;
+    color: white;
+}
+/* small tablet styles*/
+@media screen and (min-width: 620px){
+    .welcomeText{
+        grid-column: 1/5;
+    }
+    .welcomeImg{
+        grid-column: 5/9;
+    }
+    .welcomeImg img{
+        width: 110%;
+    }
+    #portfolio h3{
+        margin-bottom: 0;
+        text-align: center;
+    }  
+  .projects{
+    margin-top: 40px;
+  }
+  .projects a{
+    grid-column: span 4;
+    margin: 20px 0;
+    display: block;
+
+  }
+  .projects h4{
+    text-align: center;
+  }
+  .projects a:last-child{
+    grid-column: 3/7;
+  }
+  .projects a *{
+    margin: 10px;
+    max-width: 60%;
+    margin: 10px 20%;
+  }
+  #skills{
+    padding: 30px 70px;
+  }
+  footer{
+    padding: 30px 20px;
+    background-size: 20%;
+    background-position: right center;
+  }
+  footer .copyright{
+    grid-column: 3/8;
+}
+}
+
+/* large tablet & laptop styles*/
+@media screen and (min-width: 960px){
+    body{
+        font-size: 18px;
+    }
+    .grid{
+        width: 100%;
+        max-width: 1060px;
+        margin: 0 auto;
+    }
+.leading{
+    margin: 20px 0;
+}
+.site-nav{
+    margin: 0 20px;
+}
+.site-nav h1{
+    grid-column: 1/3; 
+}
+.site-nav ul{
+    display: flex;
+    grid-column: 6/9;
+    justify-content: flex-end;
+    align-items: center;
+}
+.site-nav li{
+    margin: 0 20px;
+    transition: border-bottom 0.5s ease-in;
+}
+.site-nav li:hover,
+.site-nav li:active{
+   border-bottom: 2px solid var(--primary);
+}
+.welcomeText{
+ align-self: center;
+}
+#portfolio{
+    width: 100%;
+}
+#welcome{
+    padding-bottom: 40px;
+}
+.projects a:nth-child(1){
+    grid-column: 2/4;
+}
+.projects a:nth-child(2){
+    grid-column: 4/6;
+    padding-top: 114px;
+}
+.projects a:nth-child(3){
+    grid-column: 6/8;
+}
+.projects a *{
+    max-width: 80%;
+    margin: 10px 10%;
+  }
+  #skills{
+    padding: 30px 20px;
+    width: 100%;
+  }
+  #skills ul{
+    margin: 40px auto;
+}
+#skills li{
+    grid-column: span 2;
+}
+#skills li:last-child{
+   margin-right: 10px;
+}
+#contact{
+    width: 100%;;
+}
+footer{
+    width: 100%;
+    background-size: 15%;
+    padding: 30px 20px;
+  }
+  footer .copyright{
+    grid-column: 4/8;
+}
+}
+
+/* desktop styles*/
+@media screen and (min-width: 1200px){
+    body{
+        font-size: 25px;
+    }
+    .grid{
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+   #welcome, #portfolio, #skills, #contact{
+    padding: 90px 0px;
+   }
+   .projects a:nth-child(1){
+    grid-column: 1/3;
+}
+.projects a:nth-child(3){
+    grid-column: 7/9;
+}
+.projects a *{
+    max-width: 100%;
+    margin: 30px;
+  }
+  footer{
+    padding: 82px 20px;
+    background-size: 20%;
+    background-position:right center;
+  }
+}
